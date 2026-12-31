@@ -16,6 +16,7 @@ dependencies {
     modApi(libs.architectury)
 
     modApi(libs.hexcasting.common)
+    modApi(libs.mielib.common) { isTransitive = false }
 
     modApi(libs.clothConfig.common)
 

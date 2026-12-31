@@ -46,6 +46,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.hexanime]]
+modId = "mielib"
+mandatory = true
+versionRange = "[${versions.mielib},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.hexanime]]
 modId = "playeranimator"
 mandatory = true
 versionRange = "[${versions.playerAnim},)"

@@ -29,6 +29,7 @@ loom {
         // default: hexanime-common-common-refmap.json
         // fixed:   hexanime-common.refmap.json
         defaultRefmapName = "${base.archivesName.get()}.refmap.json"
+        useLegacyMixinAp = true
     }
 }
 

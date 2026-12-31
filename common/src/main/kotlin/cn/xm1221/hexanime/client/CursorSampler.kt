@@ -1,10 +1,10 @@
 package cn.xm1221.hexanime.client
 
 import at.petrak.hexcasting.client.gui.GuiSpellcasting
+import cn.xm1221.MieLib.client.mielib
 import cn.xm1221.hexanime.casting.item.CastItemState
 import cn.xm1221.hexanime.casting.item.CastItems
 import cn.xm1221.hexanime.config.HexAnimeClientConfig
-import cn.xm1221.hexanime.mixin.client.GuiSpellcastingAccessor
 import cn.xm1221.hexanime.networking.msg.MsgStaffAimC2S
 import cn.xm1221.hexanime.staff.Staffs
 import dev.architectury.event.events.client.ClientTickEvent
@@ -49,7 +49,7 @@ object CursorSampler {
             return
         }
 
-        val hand = (gui as GuiSpellcastingAccessor).`hexanime$getHandOpenedWith`()
+        val hand = gui.mielib().handOpenedWith
         val state = CastItems.snapshot(player.getItemInHand(hand))
         if (state?.profile?.supportsAim != true) {
             stop(player, hand)
@@ -72,7 +72,7 @@ object CursorSampler {
         )
         CastAnimationClient.animationOf(player)?.setStrokeDrawing(
             hand,
-            HexAnimeClientConfig.config.enabled && GuiSpellcastingState.isDrawing(gui),
+            HexAnimeClientConfig.config.enabled && gui.mielib().isDrawing,
         )
 
         if (!HexAnimeClientConfig.config.syncToServer) {

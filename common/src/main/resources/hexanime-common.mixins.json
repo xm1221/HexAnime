@@ -3,13 +3,12 @@
   "package": "cn.xm1221.hexanime.mixin",
   "compatibilityLevel": "JAVA_17",
   "minVersion": "0.8",
+  "refmap": "hexanime-common.refmap.json",
   "client": [
     "client.CameraAccessor",
     "client.CameraMixin",
     "client.GameRendererMixin",
-    "client.GuiSpellcastingAccessor",
-    "client.ItemInHandRendererMixin",
-    "client.MsgNewSpellPatternMixin"
+    "client.ItemInHandRendererMixin"
   ],
   "mixins": [
     "AttemptSpellMixin",

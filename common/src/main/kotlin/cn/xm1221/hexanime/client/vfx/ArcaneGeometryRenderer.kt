@@ -1,13 +1,12 @@
 package cn.xm1221.hexanime.client.vfx
 
 import at.petrak.hexcasting.client.gui.GuiSpellcasting
+import cn.xm1221.MieLib.client.mielib
 import cn.xm1221.hexanime.casting.MishapFlavor
 import cn.xm1221.hexanime.client.CastAnimationClient
-import cn.xm1221.hexanime.client.GuiSpellcastingState
 import cn.xm1221.hexanime.client.StaffTipParticles
 import cn.xm1221.hexanime.client.registerWorldRender
 import cn.xm1221.hexanime.config.HexAnimeClientConfig
-import cn.xm1221.hexanime.mixin.client.GuiSpellcastingAccessor
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.Camera
@@ -124,14 +123,14 @@ object ArcaneGeometryRenderer {
     private fun updateLocalPatternSnapshot(minecraft: Minecraft, now: Long) {
         val gui = minecraft.screen as? GuiSpellcasting
         if (gui != null) {
-            val accessor = gui as GuiSpellcastingAccessor
-            val rawPatterns = accessor.`hexanime$getPatterns`()
+            val access = gui.mielib()
+            val rawPatterns = access.patterns
             val resolved = rawPatterns
                 .takeLast(MAX_RING_PATTERNS)
                 .mapNotNull { entry ->
                     HexPatternGeometry.fromHexPattern(entry.pattern).takeIf { it.size >= 2 }
                 }
-            val wipPattern = GuiSpellcastingState.wipPattern(gui)
+            val wipPattern = access.wipPattern
             val wip = if (wipPattern != null) {
                 HexPatternGeometry.fromHexPattern(wipPattern).takeIf { it.size >= 2 }
             } else {

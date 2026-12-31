@@ -44,6 +44,7 @@
     "architectury": ">=${versions.architectury}",
     "cloth-config": ">=${versions.clothConfig}",
     "hexcasting": ">=${versions.hexcasting}",
+    "mielib": ">=${versions.mielib}",
     "player-animator": ">=${versions.playerAnim}"
   },
   "suggests": {

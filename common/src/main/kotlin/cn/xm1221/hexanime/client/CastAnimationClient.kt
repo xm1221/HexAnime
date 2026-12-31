@@ -36,6 +36,7 @@ object CastAnimationClient {
         MishapScreenEffectClient.init()
         ArcaneGeometryRenderer.init()
         CursorSampler.init()
+        StaffPatternClient.init()
         ClientTickEvent.CLIENT_POST.register { minecraft ->
             minecraft.level?.players()?.forEach { player ->
                 animation(player)?.observeHeldItems()

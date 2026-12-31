@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Every other successful cast returns SUCCESS, including a cypher that still holds media.
  * The client path returns SUCCESS early and is ignored here.
  */
-@Mixin(value = ItemPackagedHex.class, remap = false)
+@Mixin(ItemPackagedHex.class)
 public abstract class PackagedHexUseMixin {
     @Inject(method = "use", at = @At("RETURN"))
     private void hexanime$afterPackagedUse(

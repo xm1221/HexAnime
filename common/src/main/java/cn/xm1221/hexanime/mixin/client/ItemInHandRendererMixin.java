@@ -27,8 +27,7 @@ public class ItemInHandRendererMixin {
         at = @At(
             value = "INVOKE",
             target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V",
-            ordinal = 0,
-            remap = false
+            ordinal = 0
         )
     )
     private void hexanime$beforeHandPush(
@@ -53,8 +52,7 @@ public class ItemInHandRendererMixin {
             value = "INVOKE",
             target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V",
             ordinal = 0,
-            shift = At.Shift.AFTER,
-            remap = false
+            shift = At.Shift.AFTER
         )
     )
     private void hexanime$afterHandPop(

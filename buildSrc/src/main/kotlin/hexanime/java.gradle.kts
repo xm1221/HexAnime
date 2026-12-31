@@ -53,6 +53,20 @@ repositories {
             flatDir { dir(rootProject.file("libs")) }
         }
     }
+    exclusiveContent {
+        filter {
+            includeGroup("cn.xm1221.MieLib")
+        }
+        forRepository {
+            mavenLocal()
+        }
+        forRepository {
+            maven {
+                name = "xm1221Maven"
+                url = uri("https://xm1221.github.io/maven")
+            }
+        }
+    }
 }
 
 java {
@@ -84,6 +98,9 @@ tasks {
     javadoc {
         options {
             this as StandardJavadocDocletOptions
+            encoding = "UTF-8"
+            charSet = "UTF-8"
+            docEncoding = "UTF-8"
             addStringOption("Xdoclint:none", "-quiet")
         }
     }

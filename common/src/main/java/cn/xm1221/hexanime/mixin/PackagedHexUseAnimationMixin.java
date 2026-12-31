@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * HexAnime owns the packaged-Hex pose, so suppress Hex's vanilla BLOCK use animation.
  */
-@Mixin(value = ItemPackagedHex.class, remap = false)
+@Mixin(ItemPackagedHex.class)
 public abstract class PackagedHexUseAnimationMixin {
-    @Inject(method = "getUseAnimation", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "getUseAnimation", at = @At("HEAD"), cancellable = true)
     private void hexanime$disableVanillaUseAnimation(CallbackInfoReturnable<UseAnim> cir) {
         cir.setReturnValue(UseAnim.NONE);
     }
